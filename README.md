@@ -17,6 +17,11 @@ Prerequisites: .NET 8 SDK, Visual Studio 2022 Build Tools (Desktop C++ workload 
 ```
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
+## Build on GitHub (no local toolchain)
+Push the repo to GitHub: `.github/workflows/build.yml` builds everything on a Windows runner. Download the
+`MovieTagger-win-x64` artifact from the Actions tab, unzip, then run `scripts\install.ps1` (below).
+The Windows 11 SDK (makeappx/signtool) is needed on the PC where you install.
+
 ## Install / remove (elevated PowerShell)
 ```
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -RestartExplorer
