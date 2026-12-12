@@ -1,4 +1,0 @@
-LIBRARY MovieTagger.Shell
-EXPORTS
-  DllGetClassObject PRIVATE
-  DllCanUnloadNow   PRIVATE
