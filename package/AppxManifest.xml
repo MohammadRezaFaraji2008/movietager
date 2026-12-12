@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sparse MSIX: gives the DLL package identity so the Win11 *main* context menu shows "MovieTagger". -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+         xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+         xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+         xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+         xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap10 desktop4 desktop5 desktop6 com rescap">
+
+  <Identity Name="MovieTagger" Publisher="CN=MovieTagger" Version="1.0.0.0" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>MovieTagger</DisplayName>
+    <PublisherDisplayName>MovieTagger</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="MovieTagger" Executable="MovieTagger.exe" EntryPoint="Windows.FullTrustApplication"
+                 uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements DisplayName="MovieTagger" Description="Tag movie files with a watch status"
+                          BackgroundColor="transparent" AppListEntry="none"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type=".mp4"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".mkv"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".avi"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".mov"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".wmv"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".webm"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".m4v"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+            <desktop5:ItemType Type=".flv"><desktop5:Verb Id="MovieTagger" Clsid="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" /></desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="MovieTagger context menu">
+              <com:Class Id="A8E4C1B7-6D2F-4F93-8B15-7C3E9D0A2B64" Path="MovieTagger.Shell.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>
