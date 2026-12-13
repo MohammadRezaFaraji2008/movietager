@@ -67,7 +67,7 @@ HRESULT Launch(std::wstring cmdLine, const std::wstring& exe)
 class StatusCommand : public RuntimeClass<RuntimeClassFlags<ClassicCom>, IExplorerCommand>
 {
 public:
-    HRESULT RuntimeClassInitialize(int idx) { idx_ = idx; return S_OK; }
+    explicit StatusCommand(int idx = 0) : idx_(idx) {}
 
     IFACEMETHODIMP GetTitle(IShellItemArray*, PWSTR* name) override { return SHStrDupW(kItems[idx_].title, name); }
     IFACEMETHODIMP GetIcon(IShellItemArray*, PWSTR* icon) override { *icon = nullptr; return E_NOTIMPL; }
@@ -115,15 +115,12 @@ private:
 class EnumCommands : public RuntimeClass<RuntimeClassFlags<ClassicCom>, IEnumExplorerCommand>
 {
 public:
-    HRESULT RuntimeClassInitialize()
+    EnumCommands()
     {
         for (int i = 0; i < 4; ++i) {
             ComPtr<IExplorerCommand> c;
-            HRESULT hr = Make<StatusCommand>(i).As(&c);
-            if (FAILED(hr)) return hr;
-            v_.push_back(c);
+            if (SUCCEEDED(Make<StatusCommand>(i).As(&c))) v_.push_back(c);
         }
-        return S_OK;
     }
     IFACEMETHODIMP Next(ULONG celt, IExplorerCommand** out, ULONG* fetched) override
     {
