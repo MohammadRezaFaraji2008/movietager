@@ -1,0 +1,41 @@
+name: Build MovieTagger
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build manager app (WPF, self-contained)
+        shell: pwsh
+        run: dotnet publish src/MovieTagger.App/MovieTagger.App.csproj -c Release -r win-x64 --self-contained -o dist
+
+      - name: Build shell extension (C++)
+        shell: pwsh
+        run: |
+          cmake -S src/shell -B build/shell -A x64
+          cmake --build build/shell --config Release
+          Copy-Item build/shell/Release/MovieTagger.Shell.dll dist/
+
+      - name: Assemble release folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release/MovieTagger | Out-Null
+          Copy-Item dist release/MovieTagger/dist -Recurse
+          Copy-Item package release/MovieTagger/dist/package -Recurse
+          Copy-Item scripts release/MovieTagger/scripts -Recurse
+          Copy-Item README.md release/MovieTagger/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MovieTagger-win-x64
+          path: release/MovieTagger
